@@ -1,0 +1,20 @@
+# macOS clutter
+.DS_Store
+**/.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Node (in case you add Capacitor later)
+node_modules/
+package-lock.json
+
+# Capacitor build output (future)
+ios/App/build/
+android/app/build/
+android/.gradle/
+
+# Logs
+*.log

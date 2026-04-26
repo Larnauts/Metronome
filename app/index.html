@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Metronome</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+<meta name="theme-color" content="#1a1612" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="Metronome" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" type="image/png" href="icon-192.png" />
+<link rel="apple-touch-icon" href="icon-192.png" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DSEG7+Classic:wght@400;700&family=Bungee&family=Special+Elite&family=JetBrains+Mono:wght@400;500;700&family=Bowlby+One&display=swap" rel="stylesheet">
+
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    min-height: 100%;
+    background:
+      radial-gradient(ellipse at top, #1a1612 0%, #0c0a08 60%, #050403 100%);
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    color: #f3ead6;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+    touch-action: manipulation;
+  }
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 16px;
+    box-sizing: border-box;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.25); border-radius: 4px; }
+  @keyframes bulbDip {
+    0%   { opacity: 0.7; }
+    25%  { opacity: 0.7; }
+    55%  { opacity: 0.45; }
+    100% { opacity: 0; }
+  }
+  .bulb-dip { animation: bulbDip 0.22s ease-out forwards; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<!-- Production React (much smaller than dev builds, no Babel runtime needed) -->
+<script crossorigin src="https://unpkg.com/react@18.3.1/umd/react.production.min.js"></script>
+<script crossorigin src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
+<!-- Pre-compiled app code (was JSX, transpiled at build time) -->
+<script src="app-compiled.js"></script>
+
+<script>
+  // Register a tiny service worker so the app works offline once installed.
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    });
+  }
+</script>
+</body>
+</html>
