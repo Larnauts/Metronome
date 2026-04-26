@@ -478,10 +478,27 @@ function StructureGrid({ structure, progressionId, onPickProgression, currentGlo
         marginBottom: 8, paddingBottom: 6,
         borderBottom: '1px dashed rgba(60,40,20,0.4)',
       }}>
-        <div style={{
-          fontFamily: '"Special Elite", monospace', fontSize: 11,
-          color: '#3a2418', letterSpacing: 1.2,
-        }}>{structure.name}</div>
+        {structure._db ? (
+          <div style={{ minWidth: 0, lineHeight: 1.15 }}>
+            <div style={{
+              fontFamily: '"Special Elite", monospace', fontSize: 12,
+              color: '#3a2418', letterSpacing: 1.3, fontWeight: 700,
+              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+            }}>{structure._db.subgenreName}</div>
+            <div style={{
+              fontFamily: '"Special Elite", monospace', fontSize: 9,
+              color: 'rgba(58,36,24,0.7)', letterSpacing: 1.5,
+              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+              marginTop: 1,
+            }}>{structure._db.structureName}</div>
+          </div>
+        ) : (
+          <div style={{
+            fontFamily: '"Special Elite", monospace', fontSize: 11,
+            color: '#3a2418', letterSpacing: 1.2,
+            minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
+          }}>{structure.name}</div>
+        )}
         <div style={{ display: 'flex', gap: 5, position: 'relative' }}>
           {(structure.progressions && structure.progressions.length > 0) && (() => {
             const progs = structure.progressions;
@@ -642,85 +659,556 @@ function StructureGrid({ structure, progressionId, onPickProgression, currentGlo
 }
 
 // ────────────────────────────────────────────────────────────────
-// Structure Picker — small horizontal scroll of templates
+// Three-Selector Picker  +  Info Popup
 // ────────────────────────────────────────────────────────────────
-function StructurePicker({ templates, currentId, onPick, onCustom }) {
-  const items = [...templates, { id: '__custom__', name: '+ CUSTOM' }];
-  const currentIdx = Math.max(0, items.findIndex(t => t.id === currentId));
-  const go = (dir) => {
-    const next = (currentIdx + dir + items.length) % items.length;
-    const target = items[next];
-    if (target.id === '__custom__') onCustom();
-    else onPick(target.id);
+//
+// Three side-by-side dropdowns: SUBGENRE → STRUCTURE → PROGRESSION.
+// Tapping a dropdown expands it inline into a vertical option list,
+// hiding the other two until the user picks (or taps × to cancel).
+// Tapping the "+" button opens an info popup that overlays the panel
+// with the structure blurb, subgenre blurb, artists, and a YouTube
+// link to the example song.
+//
+// State machine
+// ──────────────
+//   openLevel = null  → row of 3 dropdowns + "+"
+//   openLevel = 0..2  → expanded list view for that selector
+//   showInfo  = true  → popup overlay on top of everything else
+//
+// The picker derives its current selection from `currentStructureId`,
+// looking up the matching template's `_db` metadata. When the user picks
+// a new option, we compute the next structureId (and progression id, if
+// the level above changed) and call onPick(templateId, progressionId).
+function ThreeSelectorPicker({
+  subgenres,                 // window.SUBGENRES list
+  databaseTemplatesById,     // Map<templateId, template>
+  currentStructureId,
+  onPick,                    // (templateId, progressionId) => void
+  onShowInfo,                // () => void  — opens the info popup
+  dbLoaded,
+}) {
+  const [openLevel, setOpenLevel] = useState(null);
+
+  // ── Resolve current breadcrumb from the current template's _db meta
+  const curTpl = databaseTemplatesById.get(currentStructureId);
+  const curMeta = curTpl ? curTpl._db : null;
+
+  const curSubgenre = curMeta
+    ? subgenres.find(s => s.id === curMeta.subgenreId) : null;
+  const curStructure = curSubgenre
+    ? curSubgenre.structures.find(st => st.id === curMeta.structureId) : null;
+  const curProgression = curStructure
+    ? curStructure.progressions.find(p => p.id === curMeta.progressionId) : null;
+
+  // ── Helpers to build a templateId from a (sub, struct, prog) triple
+  const makeId = (sg, st, pr) => `db_${sg.id}_${st.id}_${pr.id}`;
+
+  // ── Pick handlers — when a higher-level changes, default the lower
+  //                    levels to the first option of the new branch.
+  const pickSubgenre = (sg) => {
+    const newStruct = sg.structures[0];
+    const newProg = newStruct.progressions[0];
+    onPick(makeId(sg, newStruct, newProg), 'main');
+    setOpenLevel(null);
   };
-  const cur = items[currentIdx] || items[0];
-  const isCustomSlot = cur.id === '__custom__';
+  const pickStructure = (st) => {
+    if (!curSubgenre) return;
+    const newProg = st.progressions[0];
+    onPick(makeId(curSubgenre, st, newProg), 'main');
+    setOpenLevel(null);
+  };
+  const pickProgression = (pr) => {
+    if (!curSubgenre || !curStructure) return;
+    onPick(makeId(curSubgenre, curStructure, pr), 'main');
+    setOpenLevel(null);
+  };
 
-  const arrowBtn = (label, onClick) => (
-    <button onClick={onClick} style={{
-      width: 36, height: 40, borderRadius: 5,
-      border: '2px solid #1a1a1c',
-      background: 'linear-gradient(180deg, #d8d8dc 0%, #9a9a9e 50%, #6a6a6e 100%)',
-      cursor: 'pointer',
-      fontFamily: '"Bowlby One", sans-serif',
-      fontSize: 14, color: '#1a1a1c',
-      boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5), 0 2px 3px rgba(0,0,0,0.5)',
-      flexShrink: 0,
-    }}>{label}</button>
-  );
+  // ── Choices for each level (filtered by selections made above)
+  const subgenreChoices = subgenres;
+  const structureChoices = curSubgenre ? curSubgenre.structures : [];
+  const progressionChoices = curStructure ? curStructure.progressions : [];
 
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-      {arrowBtn('◀', () => go(-1))}
-      <div style={{
-        flex: 1,
-        height: 40,
+  // ── Visual primitives ─────────────────────────────────────────────
+  // Dropdown button (renders one of the three slots in the closed row)
+  const DropdownButton = ({ label, primary, secondary, onClick, flex, dim }) => (
+    <button onClick={onClick} disabled={!onClick}
+      style={{
+        flex,
+        height: 44,
+        minWidth: 0,
+        padding: '4px 8px',
         borderRadius: 5,
         border: '2px solid #1a1a1c',
         background: 'linear-gradient(180deg, #1a0a0a 0%, #2a1810 50%, #14080a 100%)',
         boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.7), 0 1px 0 rgba(255,255,255,0.06)',
-        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        cursor: onClick ? 'pointer' : 'default',
         position: 'relative',
+        textAlign: 'left',
+        display: 'flex', flexDirection: 'column',
+        justifyContent: 'center', gap: 1,
         overflow: 'hidden',
+        opacity: dim ? 0.55 : 1,
       }}>
-        {/* faint engraved label top-left */}
+      <div style={{
+        position: 'absolute', top: 2, left: 6,
+        fontFamily: '"Special Elite", monospace', fontSize: 6,
+        color: 'rgba(232,220,184,0.45)', letterSpacing: 1.2,
+      }}>{label}</div>
+      <div style={{
+        marginTop: 4,
+        fontFamily: '"Bowlby One", sans-serif', fontSize: 11,
+        color: primary ? '#ffb050' : 'rgba(232,220,184,0.4)',
+        letterSpacing: 0.6,
+        whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+        textShadow: primary ? '0 0 6px rgba(255,176,80,0.4)' : 'none',
+      }}>{primary || '—'}</div>
+      {secondary ? (
         <div style={{
-          position: 'absolute', top: 2, left: 8,
           fontFamily: '"Special Elite", monospace', fontSize: 7,
-          color: 'rgba(232,220,184,0.45)', letterSpacing: 1.5,
-        }}>STRUCTURE</div>
-        <button
-          onClick={() => isCustomSlot && onCustom()}
-          style={{
-            background: 'transparent', border: 'none', cursor: isCustomSlot ? 'pointer' : 'default',
-            fontFamily: '"Bowlby One", sans-serif', fontSize: 14, fontWeight: 900,
-            color: isCustomSlot ? '#e8dcb8' : '#ffb050',
-            letterSpacing: 2, textTransform: 'uppercase',
-            textShadow: '0 0 8px rgba(255,176,80,0.5), 0 1px 0 rgba(0,0,0,0.6)',
-            padding: '0 8px',
-          }}
-        >{cur.name}</button>
-        {/* tiny dot pager */}
+          color: 'rgba(232,220,184,0.55)', letterSpacing: 0.4,
+          whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+        }}>{secondary}</div>
+      ) : null}
+      {/* tiny chevron in the top-right */}
+      {onClick ? (
         <div style={{
-          position: 'absolute', bottom: 3, left: 0, right: 0,
-          display: 'flex', justifyContent: 'center', gap: 3,
+          position: 'absolute', top: 3, right: 6,
+          fontFamily: '"Bowlby One", sans-serif', fontSize: 8,
+          color: 'rgba(232,220,184,0.4)',
+        }}>▾</div>
+      ) : null}
+    </button>
+  );
+
+  // Plus / info button — matches the Rocker toggle dimensions (38×22)
+  const InfoButton = ({ enabled }) => (
+    <div style={{
+      flex: '0 0 auto', height: 44, display: 'flex', alignItems: 'center',
+    }}>
+      <button onClick={() => enabled && onShowInfo && onShowInfo()} disabled={!enabled}
+        title="Show info about this structure & subgenre"
+        style={{
+          width: 30, height: 22, padding: 0, borderRadius: 4,
+          border: '1.5px solid #1a1a1c',
+          background: enabled
+            ? 'linear-gradient(180deg, #d8d8dc 0%, #9a9a9e 50%, #6a6a6e 100%)'
+            : 'linear-gradient(180deg, #6a6a6e 0%, #4a4a4e 50%, #2a2a2e 100%)',
+          cursor: enabled ? 'pointer' : 'default',
+          fontFamily: '"Bowlby One", sans-serif', fontSize: 12,
+          color: enabled ? '#1a1a1c' : 'rgba(255,255,255,0.25)',
+          boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.4), 0 1px 2px rgba(0,0,0,0.5)',
+          opacity: enabled ? 1 : 0.6,
         }}>
-          {items.map((_, i) => (
-            <div key={i} style={{
-              width: 3, height: 3, borderRadius: '50%',
-              background: i === currentIdx ? '#ffb050' : 'rgba(232,220,184,0.25)',
-            }}/>
-          ))}
+        i
+      </button>
+    </div>
+  );
+
+  // ── Expanded list view (one of the three levels open) ─────────────
+  const ExpandedList = () => {
+    let title, items, currentSelectedId, onPickItem, render;
+    if (openLevel === 0) {
+      title = 'PICK SUBGENRE';
+      items = subgenreChoices;
+      currentSelectedId = curSubgenre ? curSubgenre.id : null;
+      onPickItem = pickSubgenre;
+      render = (sg) => ({
+        primary: sg.name,
+        secondary: sg.genre,
+      });
+    } else if (openLevel === 1) {
+      title = 'PICK STRUCTURE';
+      items = structureChoices;
+      currentSelectedId = curStructure ? curStructure.id : null;
+      onPickItem = pickStructure;
+      render = (st) => ({
+        primary: st.name,
+        secondary: st.blurb,
+      });
+    } else {
+      title = 'PICK PROGRESSION';
+      items = progressionChoices;
+      currentSelectedId = curProgression ? curProgression.id : null;
+      onPickItem = pickProgression;
+      render = (pr) => ({
+        primary: pr.name,
+        secondary: `${pr.roman}   ·   ${pr.example_in_c}`,
+      });
+    }
+
+    return (
+      <div style={{
+        position: 'absolute', inset: 0, zIndex: 10,
+        background: 'linear-gradient(180deg, #1a0a0a 0%, #2a1810 100%)',
+        border: '2px solid #1a1a1c',
+        borderRadius: 5,
+        boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.7)',
+        display: 'flex', flexDirection: 'column',
+      }}>
+        {/* title bar */}
+        <div style={{
+          flex: '0 0 auto',
+          padding: '6px 8px 6px 12px',
+          display: 'flex', alignItems: 'center',
+          borderBottom: '1px solid rgba(232,220,184,0.15)',
+        }}>
+          <div style={{
+            flex: 1,
+            fontFamily: '"Bowlby One", sans-serif', fontSize: 10,
+            color: '#ffb050', letterSpacing: 1.5,
+            textShadow: '0 0 6px rgba(255,176,80,0.4)',
+          }}>{title}</div>
+          <button onClick={() => setOpenLevel(null)} style={{
+            width: 26, height: 26, padding: 0,
+            background: 'transparent',
+            border: '1px solid rgba(232,220,184,0.25)',
+            borderRadius: 4, cursor: 'pointer',
+            fontFamily: '"Bowlby One", sans-serif', fontSize: 12,
+            color: 'rgba(232,220,184,0.7)',
+          }}>×</button>
+        </div>
+        {/* options list */}
+        <div style={{
+          flex: 1, overflowY: 'auto', padding: 4,
+        }}>
+          {items.map(it => {
+            const r = render(it);
+            const isSelected = it.id === currentSelectedId;
+            return (
+              <button key={it.id} onClick={() => onPickItem(it)}
+                style={{
+                  width: '100%',
+                  display: 'flex', flexDirection: 'column', gap: 2,
+                  padding: '6px 10px',
+                  margin: '2px 0',
+                  border: isSelected ? '1.5px solid #ffb050' : '1.5px solid transparent',
+                  borderRadius: 4,
+                  background: isSelected
+                    ? 'linear-gradient(180deg, #3a1f10 0%, #4a2810 100%)'
+                    : 'transparent',
+                  cursor: 'pointer', textAlign: 'left',
+                  boxShadow: isSelected
+                    ? 'inset 0 0 8px rgba(255,176,80,0.2)'
+                    : 'none',
+                }}>
+                <div style={{
+                  fontFamily: '"Bowlby One", sans-serif', fontSize: 12,
+                  color: isSelected ? '#ffb050' : '#e8dcb8',
+                  letterSpacing: 0.6,
+                  textShadow: isSelected ? '0 0 6px rgba(255,176,80,0.4)' : 'none',
+                }}>{r.primary}</div>
+                {r.secondary ? (
+                  <div style={{
+                    fontFamily: '"Special Elite", monospace', fontSize: 8,
+                    color: 'rgba(232,220,184,0.55)', letterSpacing: 0.4,
+                  }}>{r.secondary}</div>
+                ) : null}
+              </button>
+            );
+          })}
         </div>
       </div>
-      {arrowBtn('▶', () => go(1))}
+    );
+  };
+
+  // ── Info popup is rendered by App at WoodPanel level (so it can be
+  //    sized to the metal/rivet area). The picker just signals via
+  //    onShowInfo when the "+" button is tapped.
+
+  const Section = ({ label, children }) => (
+    <div style={{ marginBottom: 12 }}>
+      <div style={{
+        fontFamily: '"Special Elite", monospace', fontSize: 8,
+        color: 'rgba(58,36,24,0.55)', letterSpacing: 1.5,
+        marginBottom: 4,
+      }}>{label}</div>
+      <div>{children}</div>
+    </div>
+  );
+
+  // ── Loading state ─────────────────────────────────────────────────
+  if (!dbLoaded) {
+    return (
+      <div style={{
+        height: 44, padding: '0 12px',
+        borderRadius: 5,
+        border: '2px solid #1a1a1c',
+        background: 'linear-gradient(180deg, #1a0a0a 0%, #2a1810 50%, #14080a 100%)',
+        boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.7)',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        fontFamily: '"Special Elite", monospace', fontSize: 9,
+        color: 'rgba(232,220,184,0.5)', letterSpacing: 1.5,
+      }}>LOADING DATABASE…</div>
+    );
+  }
+
+  // ── Render ───────────────────────────────────────────────────────
+  return (
+    <div style={{ position: 'relative' }}>
+      {openLevel !== null ? (
+        // Expanded list view replaces the row of dropdowns
+        <div style={{ position: 'relative', height: 220 }}>
+          <ExpandedList />
+        </div>
+      ) : (
+        // Three-dropdown row + info button
+        <div style={{ display: 'flex', gap: 4 }}>
+          <DropdownButton
+            label="SUBGENRE"
+            primary={curSubgenre ? curSubgenre.name : null}
+            secondary={curSubgenre ? curSubgenre.genre : 'Tap to choose'}
+            onClick={() => setOpenLevel(0)}
+            flex={1.5}
+          />
+          <DropdownButton
+            label="STRUCTURE"
+            primary={curStructure ? curStructure.name : null}
+            secondary={curSubgenre
+              ? (curStructure
+                  ? `${curStructure.sections.length} sections`
+                  : 'Tap to choose')
+              : 'Pick subgenre first'}
+            onClick={curSubgenre ? () => setOpenLevel(1) : null}
+            flex={1.1}
+            dim={!curSubgenre}
+          />
+          <DropdownButton
+            label="PROGRESSION"
+            primary={curProgression ? curProgression.name : null}
+            secondary={curProgression ? curProgression.roman : (curStructure ? 'Tap' : '—')}
+            onClick={curStructure ? () => setOpenLevel(2) : null}
+            flex={1.2}
+            dim={!curStructure}
+          />
+          <InfoButton enabled={!!curStructure} />
+        </div>
+      )}
     </div>
   );
 }
 
 // ────────────────────────────────────────────────────────────────
-// Custom Structure Editor (modal-ish)
+// Info Popup — fills the riveted panel area when "+" is tapped
 // ────────────────────────────────────────────────────────────────
+//
+// Rendered by App as a sibling of the picker INSIDE the WoodPanel,
+// using `position: absolute; inset: 0`. We re-use the same WoodPanel
+// component (gunmetal + rivets on all four edges) and the same corner
+// Screw bolts as the main panel, so visually the popup IS a riveted
+// sub-panel of the device.
+//
+// Two view modes:
+//   • "info"   — the cream paper sheet with subgenre / structure /
+//                artists / progression / example sections and a small
+//                red YouTube play icon
+//   • "video"  — replaces the body with an embedded YouTube iframe
+//                (a "screen" inside the riveted frame). Requires a
+//                youtube_id on the example. If absent, the play icon
+//                falls back to opening a YouTube search in a new tab.
+function InfoPopup({ meta, progName, onClose }) {
+  const [videoMode, setVideoMode] = useState(false);
+  if (!meta) return null;
+  const { subgenreName, subgenreBlurb, genre, structureName,
+          structureBlurb, artists, example, roman, example_in_c } = meta;
+  const youtubeId = example && example.youtube_id;
+
+  const onPlay = () => {
+    if (youtubeId) {
+      setVideoMode(true);
+    } else if (example && example.youtube) {
+      window.open(example.youtube, '_blank', 'noopener,noreferrer');
+    }
+  };
+
+  const Section = ({ label, value, children }) => (
+    <div style={{ marginBottom: 14 }}>
+      <div style={{
+        fontFamily: '"Special Elite", monospace', fontSize: 10,
+        color: 'rgba(58,36,24,0.6)', letterSpacing: 1.8,
+        marginBottom: 4, display: 'flex', alignItems: 'baseline', gap: 8,
+      }}>
+        <span>{label}</span>
+        {value ? (
+          <span style={{
+            fontFamily: '"Bowlby One", sans-serif', fontSize: 13,
+            color: '#1a0a06', letterSpacing: 0.4, textTransform: 'none',
+          }}>{value}</span>
+        ) : null}
+      </div>
+      {children ? <div>{children}</div> : null}
+    </div>
+  );
+
+  // Small YouTube-style play button — red rounded rectangle with
+  // white triangle. Roughly the size of the Rocker toggle.
+  const YouTubeButton = () => (
+    <button onClick={onPlay}
+      title={youtubeId ? 'Play in popup' : 'Open YouTube search in browser'}
+      style={{
+        width: 44, height: 30, padding: 0,
+        borderRadius: 6,
+        border: '1.5px solid #6a0a0a',
+        background: 'linear-gradient(180deg, #f02020 0%, #c00000 60%, #800000 100%)',
+        cursor: 'pointer',
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.3), 0 1px 2px rgba(0,0,0,0.5)',
+      }}>
+      <div style={{
+        width: 0, height: 0,
+        borderTop: '7px solid transparent',
+        borderBottom: '7px solid transparent',
+        borderLeft: '11px solid #fff8e0',
+        marginLeft: 3,
+      }} />
+    </button>
+  );
+
+  // Wraps the inner "screen" content (info paper or video iframe) in
+  // a unified frame so the layout stays stable when toggling modes.
+  return (
+    <WoodPanel style={{
+      position: 'absolute', inset: 0, zIndex: 30,
+      padding: '10px 12px 12px',
+      display: 'flex', flexDirection: 'column',
+    }}>
+      {/* corner bolts — match the main panel exactly */}
+      {[0,1,2,3].map((i) => (
+        <div key={i} style={{
+          position: 'absolute',
+          top: i < 2 ? 6 : 'auto', bottom: i >= 2 ? 6 : 'auto',
+          left: i % 2 === 0 ? 6 : 'auto', right: i % 2 === 1 ? 6 : 'auto',
+          zIndex: 2,
+        }}>
+          <Screw size={9} angle={i * 30 + 15} />
+        </div>
+      ))}
+
+      {/* inner card (paper sheet OR video screen) */}
+      <div style={{
+        flex: 1, minHeight: 0,
+        display: 'flex', flexDirection: 'column',
+        background: videoMode
+          ? 'linear-gradient(180deg, #050505 0%, #0a0a0a 100%)'
+          : 'linear-gradient(180deg, #f3ead0 0%, #ebd9b3 100%)',
+        border: '2px solid #1a1a1c',
+        borderRadius: 5,
+        boxShadow: 'inset 0 2px 4px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.05)',
+        overflow: 'hidden',
+        position: 'relative',
+      }}>
+        {/* dark wood title bar */}
+        <div style={{
+          flex: '0 0 auto',
+          padding: '8px 10px',
+          background: 'linear-gradient(180deg, #2a1810 0%, #1a0a06 100%)',
+          borderBottom: '2px solid #1a1a1c',
+          display: 'flex', alignItems: 'center', gap: 8,
+        }}>
+          {videoMode ? (
+            <button onClick={() => setVideoMode(false)} style={{
+              flex: '0 0 auto',
+              width: 28, height: 24, padding: 0,
+              background: 'linear-gradient(180deg, #d8d8dc 0%, #9a9a9e 50%, #6a6a6e 100%)',
+              border: '1.5px solid #1a1a1c',
+              borderRadius: 4, cursor: 'pointer',
+              fontFamily: '"Bowlby One", sans-serif', fontSize: 12,
+              color: '#1a1a1c',
+              boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5), 0 1px 2px rgba(0,0,0,0.5)',
+            }}>◀</button>
+          ) : null}
+          <div style={{ flex: 1, minWidth: 0 }}>
+            <div style={{
+              fontFamily: '"Bowlby One", sans-serif', fontSize: 15,
+              color: '#ffb050', letterSpacing: 0.8,
+              textShadow: '0 0 6px rgba(255,176,80,0.45), 0 1px 0 rgba(0,0,0,0.6)',
+              whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
+            }}>{subgenreName}</div>
+            <div style={{
+              fontFamily: '"Special Elite", monospace', fontSize: 10,
+              color: 'rgba(232,220,184,0.7)', letterSpacing: 1.3,
+              marginTop: 2,
+            }}>{genre} · {structureName} · {progName}</div>
+          </div>
+          <button onClick={onClose} style={{
+            flex: '0 0 auto',
+            width: 28, height: 24, padding: 0,
+            background: 'linear-gradient(180deg, #d8d8dc 0%, #9a9a9e 50%, #6a6a6e 100%)',
+            border: '1.5px solid #1a1a1c',
+            borderRadius: 4, cursor: 'pointer',
+            fontFamily: '"Bowlby One", sans-serif', fontSize: 14,
+            color: '#1a1a1c',
+            boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.5), 0 1px 2px rgba(0,0,0,0.5)',
+          }}>×</button>
+        </div>
+
+        {/* body — info or video */}
+        {videoMode ? (
+          <div style={{
+            flex: 1, minHeight: 0, position: 'relative',
+            background: '#000',
+            // CRT-like vignette + scanlines for a steampunk-screen feel
+            boxShadow: 'inset 0 0 40px rgba(0,0,0,0.85)',
+          }}>
+            <iframe
+              title="YouTube embed"
+              src={`https://www.youtube.com/embed/${youtubeId}?autoplay=1&rel=0`}
+              style={{
+                position: 'absolute', inset: 0,
+                width: '100%', height: '100%',
+                border: 0, display: 'block',
+              }}
+              allow="autoplay; encrypted-media; picture-in-picture"
+              allowFullScreen
+            />
+            {/* faint scanlines overlay */}
+            <div style={{
+              position: 'absolute', inset: 0, pointerEvents: 'none',
+              background: 'repeating-linear-gradient(0deg, rgba(0,0,0,0.18) 0px, rgba(0,0,0,0.18) 1px, transparent 1px, transparent 3px)',
+              mixBlendMode: 'multiply',
+            }} />
+          </div>
+        ) : (
+          <div style={{
+            flex: 1, minHeight: 0, overflowY: 'auto',
+            padding: '16px 20px 18px 20px',
+            fontFamily: '"JetBrains Mono", ui-monospace, monospace',
+            fontSize: 13, color: '#3a2418', lineHeight: 1.55,
+          }}>
+            <Section label="SUBGENRE" value={`${subgenreName} (${genre})`}>
+              {subgenreBlurb || '—'}
+            </Section>
+            <Section label="STRUCTURE" value={structureName}>
+              {structureBlurb || '—'}
+            </Section>
+            <Section label="ARTISTS">
+              {artists && artists.length ? artists.join(' · ') : '—'}
+            </Section>
+            <Section label="PROGRESSION" value={roman || ''}>
+              {example_in_c ? (
+                <div style={{ opacity: 0.75 }}>in C: {example_in_c}</div>
+              ) : null}
+            </Section>
+            {example ? (
+              <Section label="EXAMPLE">
+                <div style={{
+                  display: 'flex', alignItems: 'center', gap: 10,
+                  flexWrap: 'wrap',
+                }}>
+                  <div style={{ fontStyle: 'italic', flex: 1, minWidth: 0 }}>
+                    "{example.song}" — {example.artist}
+                  </div>
+                  <YouTubeButton />
+                </div>
+              </Section>
+            ) : null}
+          </div>
+        )}
+      </div>
+    </WoodPanel>
+  );
+}
+
+
 function CustomEditor({ initial, onSave, onCancel, onDelete }) {
   const [sections, setSections] = useState(
     initial?.sections || [{ label: 'A', bars: Array(4).fill(0).map(() => ({ chord: 'I' })) }]
@@ -947,13 +1435,73 @@ function App() {
   const tapsRef = useRef([]);
 
   // structure resolution
-  const allTemplates = useMemo(() => [...TEMPLATES, ...customs], [customs]);
+  // dbVersion bumps once when /data/progressions.json finishes loading so the
+  // 3-selector picker can populate. We also use that moment to swap the
+  // bootstrap structureId ('blues12' fallback) to a comparable database
+  // entry — so the user sees a coherent picker selection from the start.
+  const [dbVersion, setDbVersion] = useState(window.DATABASE_LOADED ? 1 : 0);
+  useEffect(() => {
+    if (typeof window.onDatabaseReady === 'function') {
+      window.onDatabaseReady(() => {
+        setDbVersion(v => v + 1);
+        // If we're still on the bootstrap fallback, jump into the DB.
+        const dbList = window.DATABASE_TEMPLATES || [];
+        if (structureId === 'blues12' && dbList.length > 0) {
+          // Prefer 12-Bar Blues classic if present, else the first entry.
+          const preferred = dbList.find(t =>
+            t._db && t._db.subgenreId === '12bar-blues'
+                  && t._db.progressionId === 'classic');
+          const target = preferred || dbList[0];
+          setStructureId(target.id);
+          setProgressionId('main');
+        }
+      });
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const databaseTemplates = useMemo(
+    () => (window.DATABASE_TEMPLATES || []),
+    [dbVersion]
+  );
+  const databaseTemplatesById = useMemo(() => {
+    const m = new Map();
+    databaseTemplates.forEach(t => m.set(t.id, t));
+    return m;
+  }, [databaseTemplates]);
+  const subgenres = useMemo(
+    () => (window.SUBGENRES || []),
+    [dbVersion]
+  );
+
+  // BUILTIN_TEMPLATES + customs are kept resolvable so existing customs and
+  // the bootstrap fallback continue to work, even though neither is shown
+  // in the new picker.
+  const allTemplates = useMemo(
+    () => [...TEMPLATES, ...customs, ...databaseTemplates],
+    [customs, databaseTemplates]
+  );
   const structure = useMemo(
     () => allTemplates.find(t => t.id === structureId) || TEMPLATES[0],
     [allTemplates, structureId]
   );
   const flat = useMemo(() => flattenStructure(structure, progressionId), [structure, progressionId]);
   const totalBars = flat.length;
+
+  // ── Info popup state (lives at App level so the popup can be sized to
+  //    cover the entire WoodPanel — i.e. the metal/rivet area).
+  const [infoOpen, setInfoOpen] = useState(false);
+  const infoMeta = useMemo(() => {
+    const tpl = databaseTemplatesById.get(structureId);
+    return tpl ? tpl._db : null;
+  }, [databaseTemplatesById, structureId]);
+  const infoProgName = useMemo(() => {
+    if (!infoMeta) return '';
+    const sg = subgenres.find(s => s.id === infoMeta.subgenreId);
+    const st = sg && sg.structures.find(x => x.id === infoMeta.structureId);
+    const pr = st && st.progressions.find(p => p.id === infoMeta.progressionId);
+    return pr ? pr.name : '';
+  }, [infoMeta, subgenres]);
 
   // ── audio scheduling loop ────────────────────────────────────
   const stateRef = useRef({});
@@ -1322,11 +1870,16 @@ function App() {
                 />
               )}
             </div>
-            <StructurePicker
-              templates={allTemplates}
-              currentId={structureId}
-              onPick={setStructureId}
-              onCustom={() => setEditingCustom(true)}
+            <ThreeSelectorPicker
+              subgenres={subgenres}
+              databaseTemplatesById={databaseTemplatesById}
+              currentStructureId={structureId}
+              onPick={(tplId, progId) => {
+                setStructureId(tplId);
+                setProgressionId(progId);
+              }}
+              onShowInfo={() => setInfoOpen(true)}
+              dbLoaded={dbVersion > 0}
             />
 
             {/* ── TRANSPORT ROW (inside the same panel) ─── */}
@@ -1351,6 +1904,15 @@ function App() {
                 }}
               >TAP</button>
             </MetalPlate>
+
+            {/* ── Info popup overlays the WoodPanel area when "+" tapped */}
+            {infoOpen && infoMeta ? (
+              <InfoPopup
+                meta={infoMeta}
+                progName={infoProgName}
+                onClose={() => setInfoOpen(false)}
+              />
+            ) : null}
           </WoodPanel>
 
         </div>

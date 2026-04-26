@@ -1,292 +1,50 @@
-// Song-structure templates.
-// Each structure is { id, name, sections:[{label, bars:N}], progressions:[{id,name,chords:[[..per section..]]}] }
+// Song-structure data layer.
+//
+// Loads /data/progressions.json (curated practice catalog: 26 subgenres, each
+// with one or more song structures, each with one or more chord progressions
+// in Roman-numeral notation), and converts it into the existing app's
+// TEMPLATES schema for consumption by StructureGrid + flattenStructure.
+//
+// EXPORTS (on window):
+//   • TEMPLATES          — silent fallback list (kept for bootstrap and for
+//                          the customs feature). NOT shown in the new picker.
+//   • SUBGENRES          — the raw catalog tree, used by the picker UI.
+//   • DATABASE_TEMPLATES — flat array of TEMPLATES-shaped objects, one per
+//                          leaf progression in the catalog.
+//   • flattenStructure   — UNCHANGED helper, structure + progressionId → bars.
+//   • onDatabaseReady(cb) — fires once after the JSON load resolves
+//                           (or after it fails — empty arrays in that case).
+//
+// Each database template carries an `_db` metadata bag with everything the
+// "+" info popup needs (subgenre/structure blurbs, artists, example song
+// with YouTube link), so the picker doesn't need to cross-reference anything.
 
+// ────────────────────────────────────────────────────────────────
+// A. Bootstrap fallback templates
+//
+// These exist purely so the app has something to show during the brief
+// async load, and as a graceful fallback if /data/progressions.json fails
+// to load (e.g. when the file is opened directly from disk via file://).
+// They are NOT surfaced in the new 3-selector picker.
+// ────────────────────────────────────────────────────────────────
 const TEMPLATES = [
   {
     id: 'blues12',
     name: '12-BAR BLUES',
-    desc: 'Classic I-IV-V blues',
+    desc: 'Bootstrap default',
     sections: [{ label: 'BLUES', bars: 12 }],
     progressions: [
       { id: 'classic', name: 'I-IV-V',
         chords: [['I7','IV7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','V7']] },
-      { id: 'quick', name: 'QUICK CHANGE',
-        chords: [['I7','IV7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','V7']] },
-      { id: 'jazz', name: 'JAZZ BLUES',
-        chords: [['I7','IV7','I7','v7-I7','IV7','#ivº','I7','VI7','ii7','V7','I7-VI7','ii7-V7']] },
-      { id: 'minor', name: 'MINOR BLUES',
-        chords: [['i7','i7','i7','i7','iv7','iv7','i7','i7','♭VI7','V7','i7','V7']] },
       { id: 'none', name: 'NO CHORDS',
         chords: [Array(12).fill(null)] },
     ],
   },
-  {
-    id: 'blues8',
-    name: '8-BAR BLUES',
-    desc: 'Shorter blues form',
-    sections: [{ label: 'BLUES', bars: 8 }],
-    progressions: [
-      { id: 'classic', name: 'I-V-IV-I',
-        chords: [['I7','V7','IV7','IV7','I7','V7','I7','V7']] },
-      { id: 'key2c', name: 'KEY TO THE HIGHWAY',
-        chords: [['I7','V7','IV7','IV7','I7','V7','I7','V7']] },
-      { id: 'minor', name: 'MINOR',
-        chords: [['i7','♭VII7','♭VI7','V7','i7','iv7','i7','V7']] },
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(8).fill(null)] },
-    ],
-  },
-  {
-    id: 'blues16',
-    name: '16-BAR BLUES',
-    desc: 'Extended blues',
-    sections: [{ label: 'BLUES', bars: 16 }],
-    progressions: [
-      { id: 'classic', name: 'I-IV-V (×4)',
-        chords: [['I7','I7','I7','I7','IV7','IV7','I7','I7','IV7','IV7','I7','I7','V7','IV7','I7','V7']] },
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(16).fill(null)] },
-    ],
-  },
-  {
-    id: 'aaba',
-    name: 'AABA',
-    desc: '32-bar standard',
-    sections: [
-      { label: 'A', bars: 8 },
-      { label: 'A', bars: 8 },
-      { label: 'B', bars: 8 },
-      { label: 'A', bars: 8 },
-    ],
-    progressions: [
-      { id: 'tin-pan', name: 'TIN PAN ALLEY',
-        chords: [
-          ['I','vi','ii','V','I','IV','I','V'],
-          ['I','vi','ii','V','I','IV','I','I'],
-          ['IV','IV','I','I','II','II','V','V'],
-          ['I','vi','ii','V','I','IV','I','I'],
-        ]},
-      { id: 'rhythm', name: 'RHYTHM CHANGES',
-        chords: [
-          ['I','vi','ii','V','iii','vi','ii','V'],
-          ['I','vi','ii','V','iii','vi','ii','V'],
-          ['III7','III7','VI7','VI7','II7','II7','V7','V7'],
-          ['I','vi','ii','V','I','IV','I','I'],
-        ]},
-      { id: 'jazz', name: 'JAZZ STANDARD',
-        chords: [
-          ['Imaj7','vi7','ii7','V7','iii7','vi7','ii7','V7'],
-          ['Imaj7','vi7','ii7','V7','iii7','vi7','ii7','V7'],
-          ['IVmaj7','iv7','iii7','VI7','ii7','V7','Imaj7','V7'],
-          ['Imaj7','vi7','ii7','V7','iii7','vi7','ii7','Imaj7'],
-        ]},
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(8).fill(null), Array(8).fill(null), Array(8).fill(null), Array(8).fill(null)] },
-    ],
-  },
-  {
-    id: 'vc',
-    name: 'VERSE–CHORUS',
-    desc: 'Pop form',
-    sections: [
-      { label: 'VERSE',  bars: 8 },
-      { label: 'CHORUS', bars: 8 },
-    ],
-    progressions: [
-      { id: 'axis', name: 'AXIS (I-V-vi-IV)',
-        chords: [
-          ['I','V','vi','IV','I','V','vi','IV'],
-          ['vi','IV','I','V','vi','IV','I','V'],
-        ]},
-      { id: 'doowop', name: 'DOO-WOP (I-vi-IV-V)',
-        chords: [
-          ['I','vi','IV','V','I','vi','IV','V'],
-          ['I','vi','IV','V','I','vi','IV','V'],
-        ]},
-      { id: 'andalusian', name: 'ANDALUSIAN',
-        chords: [
-          ['i','♭VII','♭VI','V','i','♭VII','♭VI','V'],
-          ['i','♭VII','♭VI','V','i','♭VII','♭VI','V'],
-        ]},
-      { id: 'sensitive', name: 'SENSITIVE FEMALE',
-        chords: [
-          ['vi','IV','I','V','vi','IV','I','V'],
-          ['vi','IV','I','V','vi','IV','I','V'],
-        ]},
-      { id: 'canon', name: 'CANON (I-V-vi-iii-IV-I-IV-V)',
-        chords: [
-          ['I','V','vi','iii','IV','I','IV','V'],
-          ['I','V','vi','iii','IV','I','IV','V'],
-        ]},
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(8).fill(null), Array(8).fill(null)] },
-    ],
-  },
-  {
-    id: 'abab',
-    name: 'ABAB',
-    desc: 'Alternating',
-    sections: [
-      { label: 'A', bars: 4 },
-      { label: 'B', bars: 4 },
-      { label: 'A', bars: 4 },
-      { label: 'B', bars: 4 },
-    ],
-    progressions: [
-      { id: 'classic', name: 'I-IV-V / vi-IV-I-V',
-        chords: [
-          ['I','IV','V','I'],
-          ['vi','IV','I','V'],
-          ['I','IV','V','I'],
-          ['vi','IV','I','V'],
-        ]},
-      { id: 'minor', name: 'MINOR',
-        chords: [
-          ['i','iv','V','i'],
-          ['♭VI','♭VII','i','V'],
-          ['i','iv','V','i'],
-          ['♭VI','♭VII','i','V'],
-        ]},
-      { id: 'modal', name: 'MIXOLYDIAN',
-        chords: [
-          ['I','♭VII','IV','I'],
-          ['IV','♭VII','I','I'],
-          ['I','♭VII','IV','I'],
-          ['IV','♭VII','I','I'],
-        ]},
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(4).fill(null), Array(4).fill(null), Array(4).fill(null), Array(4).fill(null)] },
-    ],
-  },
-  {
-    id: 'ivcbo',
-    name: 'INTRO–V–C–B–OUT',
-    desc: 'Full pop arrangement',
-    sections: [
-      { label: 'INTRO',  bars: 4 },
-      { label: 'VERSE',  bars: 8 },
-      { label: 'CHORUS', bars: 8 },
-      { label: 'BRIDGE', bars: 4 },
-      { label: 'OUTRO',  bars: 4 },
-    ],
-    progressions: [
-      { id: 'pop', name: 'POP BALLAD',
-        chords: [
-          ['I','I','I','I'],
-          ['I','V','vi','IV','I','V','IV','V'],
-          ['vi','IV','I','V','vi','IV','I','V'],
-          ['IV','V','vi','V'],
-          ['I','I','I','I'],
-        ]},
-      { id: 'rock', name: 'ROCK',
-        chords: [
-          ['I','♭VII','IV','I'],
-          ['I','♭VII','IV','I','I','♭VII','IV','V'],
-          ['IV','V','I','vi','IV','V','I','I'],
-          ['vi','IV','I','V'],
-          ['I','♭VII','IV','I'],
-        ]},
-      { id: 'country', name: 'COUNTRY',
-        chords: [
-          ['I','I','V','V'],
-          ['I','IV','I','V','I','IV','V','I'],
-          ['IV','I','V','I','IV','I','V','I'],
-          ['vi','IV','I','V'],
-          ['I','V','I','I'],
-        ]},
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(4).fill(null), Array(8).fill(null), Array(8).fill(null), Array(4).fill(null), Array(4).fill(null)] },
-    ],
-  },
-  {
-    id: 'vcbcc',
-    name: 'V-PC-C-V-PC-C-B-C',
-    desc: 'Modern pop with pre-chorus',
-    sections: [
-      { label: 'V1', bars: 8 },
-      { label: 'PC', bars: 4 },
-      { label: 'C1', bars: 8 },
-      { label: 'V2', bars: 8 },
-      { label: 'PC', bars: 4 },
-      { label: 'C2', bars: 8 },
-      { label: 'BR', bars: 4 },
-      { label: 'C3', bars: 8 },
-    ],
-    progressions: [
-      { id: 'pop', name: 'MODERN POP',
-        chords: [
-          ['vi','IV','I','V','vi','IV','I','V'],
-          ['IV','V','iii','vi'],
-          ['I','V','vi','IV','I','V','vi','IV'],
-          ['vi','IV','I','V','vi','IV','I','V'],
-          ['IV','V','iii','vi'],
-          ['I','V','vi','IV','I','V','vi','IV'],
-          ['IV','V','vi','V'],
-          ['I','V','vi','IV','I','V','vi','IV'],
-        ]},
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(8).fill(null), Array(4).fill(null), Array(8).fill(null), Array(8).fill(null), Array(4).fill(null), Array(8).fill(null), Array(4).fill(null), Array(8).fill(null)] },
-    ],
-  },
-  {
-    id: 'twelve-bar-jazz',
-    name: 'JAZZ ii-V-I',
-    desc: 'Jazz turnaround form',
-    sections: [
-      { label: 'A', bars: 8 },
-      { label: 'B', bars: 8 },
-    ],
-    progressions: [
-      { id: 'classic', name: 'ii-V-I CYCLE',
-        chords: [
-          ['ii7','V7','Imaj7','VImaj7','ii7','V7','Imaj7','Imaj7'],
-          ['iii7','VI7','ii7','V7','iii7','VI7','ii7','V7'],
-        ]},
-      { id: 'autumn', name: 'AUTUMN LEAVES',
-        chords: [
-          ['ii7','V7','Imaj7','IVmaj7','viiø','III7','vi','vi'],
-          ['viiø','III7','vi','vi','ii7','V7','i','i'],
-        ]},
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(8).fill(null), Array(8).fill(null)] },
-    ],
-  },
-  {
-    id: 'modal-jam',
-    name: 'MODAL JAM',
-    desc: 'Two-chord vamp',
-    sections: [
-      { label: 'A', bars: 8 },
-      { label: 'B', bars: 8 },
-    ],
-    progressions: [
-      { id: 'dorian', name: 'DORIAN VAMP',
-        chords: [
-          ['i7','IV7','i7','IV7','i7','IV7','i7','IV7'],
-          ['i7','IV7','i7','IV7','i7','IV7','i7','IV7'],
-        ]},
-      { id: 'mixolydian', name: 'MIXOLYDIAN VAMP',
-        chords: [
-          ['I7','♭VII','I7','♭VII','I7','♭VII','I7','♭VII'],
-          ['I7','♭VII','I7','♭VII','I7','♭VII','I7','♭VII'],
-        ]},
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(8).fill(null), Array(8).fill(null)] },
-    ],
-  },
-  {
-    id: 'free',
-    name: 'FREE FORM',
-    desc: '8 bars, no progression',
-    sections: [{ label: 'BARS', bars: 8 }],
-    progressions: [
-      { id: 'none', name: 'NO CHORDS',
-        chords: [Array(8).fill(null)] },
-    ],
-  },
 ];
 
-// Resolve a structure + progression id → flat array of bars
+// ────────────────────────────────────────────────────────────────
+// B. flattenStructure  (unchanged from the original app)
+// ────────────────────────────────────────────────────────────────
 function flatten(structure, progressionId) {
   const out = [];
   let g = 0;
@@ -303,7 +61,7 @@ function flatten(structure, progressionId) {
     for (let bi = 0; bi < len; bi++) {
       let chord = null;
       if (isArrayBars) {
-        chord = barsCount[bi]?.chord || null;
+        chord = barsCount[bi] && barsCount[bi].chord || null;
       } else {
         chord = progSec[bi] || null;
       }
@@ -320,5 +78,140 @@ function flatten(structure, progressionId) {
   return out;
 }
 
-window.TEMPLATES = TEMPLATES;
-window.flattenStructure = flatten;
+// ────────────────────────────────────────────────────────────────
+// C. JSON ingest → TEMPLATES-shaped objects
+// ────────────────────────────────────────────────────────────────
+//
+// Each leaf progression in the JSON becomes one structure-template object.
+// The template's `sections` array mirrors the structure as authored, and
+// the `progressions` array always contains exactly two entries:
+//
+//   • main  — the actual chord layout, one chord per bar
+//   • none  — same shape, but every cell is null (NO CHORDS for muted practice)
+//
+// Template `id` is `db_{subgenreId}_{structureId}_{progressionId}` so it's
+// stable, predictable, and round-trippable to the source data.
+
+function progressionToTemplate(subgenre, structure, progression) {
+  const id = `db_${subgenre.id}_${structure.id}_${progression.id}`;
+  const sections = structure.sections.map(s => ({
+    label: s.label, bars: s.bars,
+  }));
+  const noneChords = sections.map(s => Array(s.bars).fill(null));
+  return {
+    id,
+    name: (progression.name || progression.roman || 'CHORDS').toUpperCase(),
+    desc: `${subgenre.name} • ${structure.name}`,
+    sections,
+    progressions: [
+      { id: 'main', name: progression.roman || 'CHORDS',
+        chords: progression.chords },
+      { id: 'none', name: 'NO CHORDS',
+        chords: noneChords },
+    ],
+    _db: {
+      subgenreId: subgenre.id,
+      subgenreName: subgenre.name,
+      genre: subgenre.genre,
+      subgenreBlurb: subgenre.blurb || '',
+      artists: subgenre.artists || [],
+      example: subgenre.example || null,
+      structureId: structure.id,
+      structureName: structure.name,
+      structureBlurb: structure.blurb || '',
+      progressionId: progression.id,
+      progressionName: progression.name,
+      roman: progression.roman || '',
+      example_in_c: progression.example_in_c || '',
+    },
+  };
+}
+
+let SUBGENRES = [];
+let DATABASE_TEMPLATES = [];
+let DB_LOADED = false;
+let DB_LOAD_ERROR = null;
+const dbReadyCallbacks = [];
+
+function onDatabaseReady(cb) {
+  if (typeof cb !== 'function') return;
+  if (DB_LOADED) cb();
+  else dbReadyCallbacks.push(cb);
+}
+
+function _markDbReady() {
+  DB_LOADED = true;
+  // Push the latest values onto window. Plain assignment is more robust than
+  // Object.defineProperty across browsers / dev-tool reload scenarios.
+  try {
+    window.SUBGENRES           = SUBGENRES;
+    window.DATABASE_TEMPLATES  = DATABASE_TEMPLATES;
+    window.DATABASE_LOADED     = DB_LOADED;
+    window.DATABASE_LOAD_ERROR = DB_LOAD_ERROR;
+  } catch (_) { /* non-critical */ }
+  const queue = dbReadyCallbacks.splice(0);
+  queue.forEach(cb => { try { cb(); } catch (_) { /* swallow */ } });
+}
+
+function _ingestJson(data) {
+  const subgenres = (data && data.subgenres) || [];
+  const tplList = [];
+  subgenres.forEach(sg => {
+    (sg.structures || []).forEach(st => {
+      (st.progressions || []).forEach(p => {
+        tplList.push(progressionToTemplate(sg, st, p));
+      });
+    });
+  });
+  SUBGENRES = subgenres;
+  DATABASE_TEMPLATES = tplList;
+}
+
+// Kick off the load. Use a relative URL so this works under file://, http://,
+// and Capacitor's capacitor://localhost origin.
+(function loadDb() {
+  const baseUrl = (typeof document !== 'undefined' && document.baseURI)
+    ? document.baseURI
+    : (typeof window !== 'undefined' ? window.location.href : '');
+  let url;
+  try {
+    url = new URL('data/progressions.json', baseUrl).toString();
+  } catch (_) {
+    url = 'data/progressions.json';
+  }
+  if (typeof fetch !== 'function') {
+    console.warn('[structures] fetch unavailable; database disabled');
+    _markDbReady();
+    return;
+  }
+  fetch(url, { cache: 'no-cache' })
+    .then(res => {
+      if (!res.ok) throw new Error('HTTP ' + res.status + ' for ' + url);
+      return res.json();
+    })
+    .then(json => {
+      _ingestJson(json);
+      _markDbReady();
+    })
+    .catch(err => {
+      console.warn('[structures] failed to load progressions.json:', err);
+      DB_LOAD_ERROR = err;
+      SUBGENRES = [];
+      DATABASE_TEMPLATES = [];
+      _markDbReady();
+    });
+})();
+
+// ────────────────────────────────────────────────────────────────
+// D. Expose globals
+// ────────────────────────────────────────────────────────────────
+window.TEMPLATES         = TEMPLATES;
+window.flattenStructure  = flatten;
+
+// Initial values before the JSON resolves. _markDbReady() will overwrite
+// these once the fetch completes (success or failure).
+window.SUBGENRES           = SUBGENRES;
+window.DATABASE_TEMPLATES  = DATABASE_TEMPLATES;
+window.DATABASE_LOADED     = DB_LOADED;
+window.DATABASE_LOAD_ERROR = DB_LOAD_ERROR;
+window.onDatabaseReady     = onDatabaseReady;

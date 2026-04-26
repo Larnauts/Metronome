@@ -1,0 +1,3190 @@
+{
+  "subgenres": [
+    {
+      "id": "alt-rock",
+      "name": "Alt Rock",
+      "genre": "Rock",
+      "blurb": "Guitar-driven indie/college rock. Often loud-quiet-loud dynamics.",
+      "artists": [
+        "Pixies",
+        "Nirvana",
+        "R.E.M.",
+        "Radiohead",
+        "Foo Fighters",
+        "Smashing Pumpkins",
+        "Pearl Jam"
+      ],
+      "example": {
+        "song": "Smells Like Teen Spirit",
+        "artist": "Nirvana",
+        "youtube": "https://www.youtube.com/results?search_query=Nirvana+Smells+Like+Teen+Spirit",
+        "youtube_id": "hTWKbfoikeg"
+      },
+      "structures": [
+        {
+          "id": "vcbc",
+          "name": "V-C-B-C",
+          "blurb": "Verse – Chorus – Verse – Chorus – Bridge – Chorus. Classic pop/rock form.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 8
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "IV",
+                  "V",
+                  "vi",
+                  "IV",
+                  "IV",
+                  "V",
+                  "vi",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            },
+            {
+              "id": "sensitive",
+              "name": "Sensitive",
+              "roman": "vi-IV-I-V",
+              "example_in_c": "Am-F-C-G",
+              "chords": [
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "classic-rock",
+      "name": "Classic Rock",
+      "genre": "Rock",
+      "blurb": "Late-60s through 70s rock. Mixolydian touches, anthemic choruses.",
+      "artists": [
+        "Led Zeppelin",
+        "The Rolling Stones",
+        "The Who",
+        "Lynyrd Skynyrd",
+        "Eagles",
+        "Tom Petty",
+        "AC/DC"
+      ],
+      "example": {
+        "song": "Sweet Home Alabama",
+        "artist": "Lynyrd Skynyrd",
+        "youtube": "https://www.youtube.com/results?search_query=Lynyrd+Skynyrd+Sweet+Home+Alabama",
+        "youtube_id": "1ZOozDHL0LA"
+      },
+      "structures": [
+        {
+          "id": "vcbc",
+          "name": "V-C-B-C",
+          "blurb": "Verse – Chorus – Verse – Chorus – Bridge – Chorus. Classic pop/rock form.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 8
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "mixolydian",
+              "name": "Mixolydian",
+              "roman": "I-bVII-IV",
+              "example_in_c": "D-C-G",
+              "chords": [
+                [
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV",
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV",
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV",
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV",
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV",
+                  "I",
+                  "♭VII",
+                  "IV",
+                  "IV"
+                ]
+              ]
+            },
+            {
+              "id": "three-chord",
+              "name": "Three-Chord",
+              "roman": "I-IV-V",
+              "example_in_c": "D-G-A",
+              "chords": [
+                [
+                  "I",
+                  "I",
+                  "IV",
+                  "IV",
+                  "V",
+                  "V",
+                  "I",
+                  "I"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "I",
+                  "I",
+                  "IV",
+                  "IV",
+                  "V",
+                  "V",
+                  "I",
+                  "I"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "12bar",
+          "name": "12-BAR BLUES",
+          "blurb": "12 bars, classic I–IV–V blues form. Often an AAB lyric pattern.",
+          "sections": [
+            {
+              "label": "BLUES",
+              "bars": 12
+            }
+          ],
+          "progressions": [
+            {
+              "id": "classic",
+              "name": "Classic Blues-Rock",
+              "roman": "I7-IV7-V7",
+              "example_in_c": "A7-D7-E7",
+              "chords": [
+                [
+                  "I7",
+                  "I7",
+                  "I7",
+                  "I7",
+                  "IV7",
+                  "IV7",
+                  "I7",
+                  "I7",
+                  "V7",
+                  "IV7",
+                  "I7",
+                  "V7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grunge",
+      "name": "Grunge",
+      "genre": "Rock",
+      "blurb": "Loud-quiet-loud dynamics with power chords. Drop tunings common.",
+      "artists": [
+        "Nirvana",
+        "Pearl Jam",
+        "Soundgarden",
+        "Alice in Chains",
+        "Stone Temple Pilots",
+        "Mudhoney"
+      ],
+      "example": {
+        "song": "Black Hole Sun",
+        "artist": "Soundgarden",
+        "youtube": "https://www.youtube.com/results?search_query=Soundgarden+Black+Hole+Sun",
+        "youtube_id": "3mbBbFH9fAg"
+      },
+      "structures": [
+        {
+          "id": "vcbc",
+          "name": "V-C-B-C",
+          "blurb": "Verse – Chorus – Verse – Chorus – Bridge – Chorus. Classic pop/rock form.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 8
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "power",
+              "name": "Power-chord Drop",
+              "roman": "i-bIII-IV",
+              "example_in_c": "Em-G-A",
+              "chords": [
+                [
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV",
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV",
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV",
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV",
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV"
+                ],
+                [
+                  "♭VI",
+                  "♭VII",
+                  "i",
+                  "i",
+                  "♭VI",
+                  "♭VII",
+                  "i",
+                  "i"
+                ],
+                [
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV",
+                  "i",
+                  "♭III",
+                  "IV",
+                  "IV"
+                ]
+              ]
+            },
+            {
+              "id": "andalusian",
+              "name": "Minor Descent",
+              "roman": "i-bVII-bVI-V",
+              "example_in_c": "Em-D-C-B",
+              "chords": [
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V"
+                ],
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V"
+                ],
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V"
+                ],
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "V",
+                  "i",
+                  "V",
+                  "IV",
+                  "V",
+                  "i",
+                  "V"
+                ],
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "punk",
+      "name": "Punk",
+      "genre": "Rock",
+      "blurb": "Fast, short, three-chord. Power chords, no solos, attitude.",
+      "artists": [
+        "Ramones",
+        "Sex Pistols",
+        "The Clash",
+        "Buzzcocks",
+        "Green Day",
+        "The Damned"
+      ],
+      "example": {
+        "song": "Blitzkrieg Bop",
+        "artist": "Ramones",
+        "youtube": "https://www.youtube.com/results?search_query=Ramones+Blitzkrieg+Bop",
+        "youtube_id": "268C3N2dDYk"
+      },
+      "structures": [
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "three-chord",
+              "name": "Three-Chord",
+              "roman": "I-IV-V",
+              "example_in_c": "A-D-E",
+              "chords": [
+                [
+                  "I",
+                  "I",
+                  "IV",
+                  "IV",
+                  "V",
+                  "V",
+                  "I",
+                  "I"
+                ],
+                [
+                  "I",
+                  "I",
+                  "IV",
+                  "V",
+                  "I",
+                  "I",
+                  "V",
+                  "V"
+                ]
+              ]
+            },
+            {
+              "id": "iv-i-iv-v",
+              "name": "Doo-Wop Punk",
+              "roman": "I-vi-IV-V",
+              "example_in_c": "A-F#m-D-E",
+              "chords": [
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pop-rock",
+      "name": "Pop Rock",
+      "genre": "Rock",
+      "blurb": "Radio-friendly rock with strong melodic hooks.",
+      "artists": [
+        "The Beatles",
+        "Fleetwood Mac",
+        "Coldplay",
+        "Maroon 5",
+        "OneRepublic",
+        "Train"
+      ],
+      "example": {
+        "song": "Viva La Vida",
+        "artist": "Coldplay",
+        "youtube": "https://www.youtube.com/results?search_query=Coldplay+Viva+La+Vida",
+        "youtube_id": "dvgZkm1xWPE"
+      },
+      "structures": [
+        {
+          "id": "vcbc",
+          "name": "V-C-B-C",
+          "blurb": "Verse – Chorus – Verse – Chorus – Bridge – Chorus. Classic pop/rock form.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 8
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            },
+            {
+              "id": "canon",
+              "name": "Canon",
+              "roman": "I-V-vi-iii-IV-I-IV-V",
+              "example_in_c": "C-G-Am-Em-F-C-F-G",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "iii",
+                  "IV",
+                  "I",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "iii",
+                  "IV",
+                  "I",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "iii",
+                  "IV",
+                  "I",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "iii",
+                  "IV",
+                  "I",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "iii",
+                  "IV",
+                  "I",
+                  "IV",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pop-ballad",
+      "name": "Pop Ballad",
+      "genre": "Pop",
+      "blurb": "Slow tempo, expressive vocals, builds across pre-chorus and bridge.",
+      "artists": [
+        "Adele",
+        "Sam Smith",
+        "Whitney Houston",
+        "Celine Dion",
+        "Lewis Capaldi",
+        "John Legend"
+      ],
+      "example": {
+        "song": "Someone Like You",
+        "artist": "Adele",
+        "youtube": "https://www.youtube.com/results?search_query=Adele+Someone+Like+You",
+        "youtube_id": "hLQl3WQQoQ0"
+      },
+      "structures": [
+        {
+          "id": "vpcc",
+          "name": "V-PC-C",
+          "blurb": "Verse – Pre-Chorus – Chorus, repeated, then bridge and final chorus. Modern pop standard.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "PC1",
+              "bars": 4
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "PC2",
+              "bars": 4
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 4
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "IV",
+                  "V",
+                  "iii",
+                  "vi"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "IV",
+                  "V",
+                  "iii",
+                  "vi"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "IV",
+                  "V",
+                  "vi",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            },
+            {
+              "id": "sensitive",
+              "name": "Sensitive Female",
+              "roman": "vi-IV-I-V",
+              "example_in_c": "Am-F-C-G",
+              "chords": [
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "V",
+                  "I",
+                  "I"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "V",
+                  "I",
+                  "I"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "I",
+                  "V",
+                  "vi"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "synth-pop",
+      "name": "Synth Pop",
+      "genre": "Pop",
+      "blurb": "80s-rooted electronic pop. Bright synth pads, drum machines.",
+      "artists": [
+        "Depeche Mode",
+        "a-ha",
+        "Tears for Fears",
+        "New Order",
+        "Pet Shop Boys",
+        "The 1975"
+      ],
+      "example": {
+        "song": "Take On Me",
+        "artist": "a-ha",
+        "youtube": "https://www.youtube.com/results?search_query=a-ha+Take+On+Me",
+        "youtube_id": "djV11Xbc914"
+      },
+      "structures": [
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "sensitive",
+              "name": "Sensitive",
+              "roman": "vi-IV-I-V",
+              "example_in_c": "Am-F-C-G",
+              "chords": [
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ]
+              ]
+            },
+            {
+              "id": "andalusian",
+              "name": "Andalusian",
+              "roman": "i-bVII-bVI-V",
+              "example_in_c": "Am-G-F-E",
+              "chords": [
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V"
+                ],
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adult-contemporary",
+      "name": "Adult Contemporary",
+      "genre": "Pop",
+      "blurb": "Polished, mid-tempo melodic pop. Smooth production, vocal-forward.",
+      "artists": [
+        "Phil Collins",
+        "Sting",
+        "Michael Bolton",
+        "Sara Bareilles",
+        "Ed Sheeran",
+        "Bruno Mars"
+      ],
+      "example": {
+        "song": "Thinking Out Loud",
+        "artist": "Ed Sheeran",
+        "youtube": "https://www.youtube.com/results?search_query=Ed+Sheeran+Thinking+Out+Loud",
+        "youtube_id": "lp-EO5I60KA"
+      },
+      "structures": [
+        {
+          "id": "vcbc",
+          "name": "V-C-B-C",
+          "blurb": "Verse – Chorus – Verse – Chorus – Bridge – Chorus. Classic pop/rock form.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 8
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "vi",
+                  "V",
+                  "IV",
+                  "V",
+                  "vi",
+                  "V",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rb-ballad",
+      "name": "R&B Ballad",
+      "genre": "Soul & R&B",
+      "blurb": "Slow-tempo R&B with extended jazz harmonies and soulful vocals.",
+      "artists": [
+        "Stevie Wonder",
+        "Marvin Gaye",
+        "Alicia Keys",
+        "D'Angelo",
+        "Frank Ocean",
+        "John Legend"
+      ],
+      "example": {
+        "song": "I Will Always Love You",
+        "artist": "Whitney Houston",
+        "youtube": "https://www.youtube.com/results?search_query=Whitney+Houston+I+Will+Always+Love+You",
+        "youtube_id": "3JWTaaS7LdU"
+      },
+      "structures": [
+        {
+          "id": "vcbc",
+          "name": "V-C-B-C",
+          "blurb": "Verse – Chorus – Verse – Chorus – Bridge – Chorus. Classic pop/rock form.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 8
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "jazz",
+              "name": "Extended ii-V",
+              "roman": "IM7-vi7-ii7-V7",
+              "example_in_c": "Cmaj7-Am7-Dm7-G7",
+              "chords": [
+                [
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7"
+                ],
+                [
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7"
+                ],
+                [
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7"
+                ],
+                [
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7"
+                ],
+                [
+                  "IVmaj7",
+                  "iii7",
+                  "vi7",
+                  "ii7",
+                  "V7",
+                  "V7",
+                  "I",
+                  "I"
+                ],
+                [
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "vi7",
+                  "ii7",
+                  "V7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "motown",
+      "name": "Motown",
+      "genre": "Soul & R&B",
+      "blurb": "60s Detroit soul: tight rhythm section, horns, gospel-rooted vocals.",
+      "artists": [
+        "The Supremes",
+        "The Temptations",
+        "Marvin Gaye",
+        "Stevie Wonder",
+        "The Four Tops",
+        "Smokey Robinson"
+      ],
+      "example": {
+        "song": "My Girl",
+        "artist": "The Temptations",
+        "youtube": "https://www.youtube.com/results?search_query=The+Temptations+My+Girl",
+        "youtube_id": "y3KJ7d2qBoA"
+      },
+      "structures": [
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "doowop",
+              "name": "Doo-Wop",
+              "roman": "I-vi-IV-V",
+              "example_in_c": "C-Am-F-G",
+              "chords": [
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ]
+              ]
+            },
+            {
+              "id": "motown",
+              "name": "Ascending",
+              "roman": "I-IV-I-V",
+              "example_in_c": "C-F-C-G",
+              "chords": [
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "V",
+                  "I",
+                  "I",
+                  "IV",
+                  "V",
+                  "I"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "doowop",
+      "name": "Doo-Wop",
+      "genre": "Soul & R&B",
+      "blurb": "50s vocal-harmony pop. The \"I-vi-IV-V\" progression defines it.",
+      "artists": [
+        "The Drifters",
+        "The Platters",
+        "Frankie Valli",
+        "The Penguins",
+        "The Flamingos",
+        "Dion"
+      ],
+      "example": {
+        "song": "Stand By Me",
+        "artist": "Ben E. King",
+        "youtube": "https://www.youtube.com/results?search_query=Ben+E.+King+Stand+By+Me",
+        "youtube_id": "hwZNL7QVJjE"
+      },
+      "structures": [
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "doowop",
+              "name": "Doo-Wop",
+              "roman": "I-vi-IV-V",
+              "example_in_c": "C-Am-F-G",
+              "chords": [
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ]
+              ]
+            },
+            {
+              "id": "changes-50s",
+              "name": "50s Changes",
+              "roman": "I-vi-ii-V",
+              "example_in_c": "C-Am-Dm-G",
+              "chords": [
+                [
+                  "I",
+                  "vi",
+                  "ii",
+                  "V",
+                  "I",
+                  "vi",
+                  "ii",
+                  "V"
+                ],
+                [
+                  "I",
+                  "vi",
+                  "ii",
+                  "V",
+                  "I",
+                  "vi",
+                  "ii",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "funk",
+      "name": "Funk",
+      "genre": "Soul & R&B",
+      "blurb": "Syncopated grooves over Dorian vamps. Bass-driven, percussive guitar.",
+      "artists": [
+        "James Brown",
+        "Sly & The Family Stone",
+        "Parliament-Funkadelic",
+        "The Meters",
+        "Earth, Wind & Fire",
+        "Tower of Power"
+      ],
+      "example": {
+        "song": "Superstition",
+        "artist": "Stevie Wonder",
+        "youtube": "https://www.youtube.com/results?search_query=Stevie+Wonder+Superstition",
+        "youtube_id": "7_tmeHCO1IM"
+      },
+      "structures": [
+        {
+          "id": "loop8",
+          "name": "8-BAR LOOP",
+          "blurb": "Eight-bar loop. Common in funk, disco, and dance grooves.",
+          "sections": [
+            {
+              "label": "LOOP",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "dorian",
+              "name": "Dorian Vamp",
+              "roman": "i7-IV7",
+              "example_in_c": "Em7-A7",
+              "chords": [
+                [
+                  "i7",
+                  "i7",
+                  "IV7",
+                  "IV7",
+                  "i7",
+                  "i7",
+                  "IV7",
+                  "IV7"
+                ]
+              ]
+            },
+            {
+              "id": "one-chord",
+              "name": "One-Chord Funk",
+              "roman": "i7",
+              "example_in_c": "Em7",
+              "chords": [
+                [
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "jb",
+              "name": "James Brown",
+              "roman": "I7-IV7",
+              "example_in_c": "D7-G7",
+              "chords": [
+                [
+                  "I7",
+                  "IV7",
+                  "I7",
+                  "IV7",
+                  "I7",
+                  "IV7",
+                  "I7",
+                  "IV7"
+                ],
+                [
+                  "I7",
+                  "IV7",
+                  "V7",
+                  "IV7",
+                  "I7",
+                  "IV7",
+                  "V7",
+                  "IV7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "12bar-blues",
+      "name": "12-Bar Blues (Chicago)",
+      "genre": "Blues",
+      "blurb": "The defining blues form. 12 bars of I7-IV7-V7 in shuffle or straight feel.",
+      "artists": [
+        "Muddy Waters",
+        "Howlin' Wolf",
+        "B.B. King",
+        "Buddy Guy",
+        "John Lee Hooker",
+        "Eric Clapton"
+      ],
+      "example": {
+        "song": "Hoochie Coochie Man",
+        "artist": "Muddy Waters",
+        "youtube": "https://www.youtube.com/results?search_query=Muddy+Waters+Hoochie+Coochie+Man",
+        "youtube_id": "sSnxwnPkgas"
+      },
+      "structures": [
+        {
+          "id": "12bar",
+          "name": "12-BAR BLUES",
+          "blurb": "12 bars, classic I–IV–V blues form. Often an AAB lyric pattern.",
+          "sections": [
+            {
+              "label": "BLUES",
+              "bars": 12
+            }
+          ],
+          "progressions": [
+            {
+              "id": "classic",
+              "name": "Classic",
+              "roman": "I7-IV7-V7",
+              "example_in_c": "A7-D7-E7",
+              "chords": [
+                [
+                  "I7",
+                  "I7",
+                  "I7",
+                  "I7",
+                  "IV7",
+                  "IV7",
+                  "I7",
+                  "I7",
+                  "V7",
+                  "IV7",
+                  "I7",
+                  "V7"
+                ]
+              ]
+            },
+            {
+              "id": "quick",
+              "name": "Quick Change",
+              "roman": "I7-IV7-I7-IV7-V7",
+              "example_in_c": "A7-D7-A7-D7-E7",
+              "chords": [
+                [
+                  "I7",
+                  "IV7",
+                  "I7",
+                  "I7",
+                  "IV7",
+                  "IV7",
+                  "I7",
+                  "I7",
+                  "V7",
+                  "IV7",
+                  "I7",
+                  "V7"
+                ]
+              ]
+            },
+            {
+              "id": "minor",
+              "name": "Minor Blues",
+              "roman": "i7-iv7-V7",
+              "example_in_c": "Am7-Dm7-E7",
+              "chords": [
+                [
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "iv7",
+                  "iv7",
+                  "i7",
+                  "i7",
+                  "♭VI7",
+                  "V7",
+                  "i7",
+                  "V7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "delta-blues",
+      "name": "Delta Blues",
+      "genre": "Blues",
+      "blurb": "Solo acoustic blues from the Mississippi Delta. Slide guitar, raw vocals.",
+      "artists": [
+        "Robert Johnson",
+        "Son House",
+        "Skip James",
+        "Mississippi John Hurt",
+        "Charley Patton",
+        "Bukka White"
+      ],
+      "example": {
+        "song": "Cross Road Blues",
+        "artist": "Robert Johnson",
+        "youtube": "https://www.youtube.com/results?search_query=Robert+Johnson+Cross+Road+Blues",
+        "youtube_id": "Kxi4XkIVWLQ"
+      },
+      "structures": [
+        {
+          "id": "12bar",
+          "name": "12-BAR BLUES",
+          "blurb": "12 bars, classic I–IV–V blues form. Often an AAB lyric pattern.",
+          "sections": [
+            {
+              "label": "BLUES",
+              "bars": 12
+            }
+          ],
+          "progressions": [
+            {
+              "id": "classic",
+              "name": "Classic Delta",
+              "roman": "I7-IV7-V7",
+              "example_in_c": "E7-A7-B7",
+              "chords": [
+                [
+                  "I7",
+                  "I7",
+                  "I7",
+                  "I7",
+                  "IV7",
+                  "IV7",
+                  "I7",
+                  "I7",
+                  "V7",
+                  "IV7",
+                  "I7",
+                  "V7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8bar-blues",
+      "name": "8-Bar Blues",
+      "genre": "Blues",
+      "blurb": "Compact blues. Country-blues and folk-blues common form.",
+      "artists": [
+        "Big Bill Broonzy",
+        "Mississippi John Hurt",
+        "Brownie McGhee",
+        "Sonny Terry",
+        "Eric Clapton",
+        "Ray Charles"
+      ],
+      "example": {
+        "song": "Key to the Highway",
+        "artist": "Big Bill Broonzy",
+        "youtube": "https://www.youtube.com/results?search_query=Big+Bill+Broonzy+Key+to+the+Highway",
+        "youtube_id": "QDJSAKIE478"
+      },
+      "structures": [
+        {
+          "id": "8bar",
+          "name": "8-BAR BLUES",
+          "blurb": "Shorter blues form. 8 bars per chorus, common in folk-blues.",
+          "sections": [
+            {
+              "label": "BLUES",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "key2hwy",
+              "name": "Key to the Highway",
+              "roman": "I-V-IV-IV-I-V-I",
+              "example_in_c": "A-E-D-D-A-E-A",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "IV",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "V"
+                ]
+              ]
+            },
+            {
+              "id": "classic",
+              "name": "I-IV-V",
+              "roman": "I7-IV7-V7",
+              "example_in_c": "A7-D7-E7",
+              "chords": [
+                [
+                  "I7",
+                  "I7",
+                  "IV7",
+                  "IV7",
+                  "I7",
+                  "V7",
+                  "I7",
+                  "V7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jazz-standard",
+      "name": "Jazz Standard",
+      "genre": "Jazz",
+      "blurb": "AABA 32-bar songbook form. The vocabulary of bebop and beyond.",
+      "artists": [
+        "Miles Davis",
+        "John Coltrane",
+        "Bill Evans",
+        "Ella Fitzgerald",
+        "Charlie Parker",
+        "Sarah Vaughan"
+      ],
+      "example": {
+        "song": "Autumn Leaves",
+        "artist": "Cannonball Adderley",
+        "youtube": "https://www.youtube.com/results?search_query=Cannonball+Adderley+Autumn+Leaves",
+        "youtube_id": "CpB7-8SGlJ0"
+      },
+      "structures": [
+        {
+          "id": "aaba",
+          "name": "AABA",
+          "blurb": "32-bar Tin Pan Alley standard. Two A sections, contrasting bridge (B), final A.",
+          "sections": [
+            {
+              "label": "A1",
+              "bars": 8
+            },
+            {
+              "label": "A2",
+              "bars": 8
+            },
+            {
+              "label": "B",
+              "bars": 8
+            },
+            {
+              "label": "A3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "rhythm",
+              "name": "Rhythm Changes",
+              "roman": "I-vi-ii-V",
+              "example_in_c": "B♭-Gm-Cm-F",
+              "chords": [
+                [
+                  "I",
+                  "vi",
+                  "ii",
+                  "V",
+                  "I",
+                  "vi",
+                  "ii",
+                  "V"
+                ],
+                [
+                  "I",
+                  "vi",
+                  "ii",
+                  "V",
+                  "I",
+                  "vi",
+                  "ii",
+                  "V"
+                ],
+                [
+                  "III7",
+                  "III7",
+                  "VI7",
+                  "VI7",
+                  "II7",
+                  "II7",
+                  "V7",
+                  "V7"
+                ],
+                [
+                  "I",
+                  "vi",
+                  "ii",
+                  "V",
+                  "I",
+                  "vi",
+                  "ii",
+                  "V"
+                ]
+              ]
+            },
+            {
+              "id": "autumn",
+              "name": "Autumn Leaves",
+              "roman": "ii-V-I (cycle)",
+              "example_in_c": "Am7-D7-Gmaj7",
+              "chords": [
+                [
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "IVmaj7",
+                  "viiø",
+                  "III7",
+                  "vi",
+                  "vi"
+                ],
+                [
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "IVmaj7",
+                  "viiø",
+                  "III7",
+                  "vi",
+                  "vi"
+                ],
+                [
+                  "viiø",
+                  "III7",
+                  "vi",
+                  "vi",
+                  "ii7",
+                  "V7",
+                  "i",
+                  "i"
+                ],
+                [
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "IVmaj7",
+                  "viiø",
+                  "III7",
+                  "vi",
+                  "vi"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cool-jazz",
+      "name": "Cool Jazz",
+      "genre": "Jazz",
+      "blurb": "Relaxed, modal-leaning jazz. Sparse arrangements, lyrical solos.",
+      "artists": [
+        "Miles Davis",
+        "Chet Baker",
+        "Stan Getz",
+        "Dave Brubeck",
+        "Gerry Mulligan",
+        "Lee Konitz"
+      ],
+      "example": {
+        "song": "So What",
+        "artist": "Miles Davis",
+        "youtube": "https://www.youtube.com/results?search_query=Miles+Davis+So+What",
+        "youtube_id": "ZpTMv6KXamQ"
+      },
+      "structures": [
+        {
+          "id": "aaba",
+          "name": "AABA",
+          "blurb": "32-bar Tin Pan Alley standard. Two A sections, contrasting bridge (B), final A.",
+          "sections": [
+            {
+              "label": "A1",
+              "bars": 8
+            },
+            {
+              "label": "A2",
+              "bars": 8
+            },
+            {
+              "label": "B",
+              "bars": 8
+            },
+            {
+              "label": "A3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "modal",
+              "name": "Modal (So What)",
+              "roman": "i7 / bii7",
+              "example_in_c": "Dm7 / E♭m7",
+              "chords": [
+                [
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7"
+                ],
+                [
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7"
+                ],
+                [
+                  "♭ii7",
+                  "♭ii7",
+                  "♭ii7",
+                  "♭ii7",
+                  "♭ii7",
+                  "♭ii7",
+                  "♭ii7",
+                  "♭ii7"
+                ],
+                [
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7",
+                  "i7"
+                ]
+              ]
+            },
+            {
+              "id": "iim7-V",
+              "name": "ii-V Standard",
+              "roman": "ii7-V7-Imaj7",
+              "example_in_c": "Dm7-G7-Cmaj7",
+              "chords": [
+                [
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "Imaj7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "Imaj7"
+                ],
+                [
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "Imaj7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "Imaj7"
+                ],
+                [
+                  "ii7",
+                  "V7",
+                  "IVmaj7",
+                  "IVmaj7",
+                  "ii7",
+                  "V7",
+                  "IVmaj7",
+                  "IVmaj7"
+                ],
+                [
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "Imaj7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "Imaj7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bossa-nova",
+      "name": "Bossa Nova",
+      "genre": "Jazz",
+      "blurb": "Brazilian jazz with samba rhythm. Smooth, syncopated, harmonically rich.",
+      "artists": [
+        "Antonio Carlos Jobim",
+        "João Gilberto",
+        "Stan Getz",
+        "Astrud Gilberto",
+        "Sergio Mendes",
+        "Vinicius de Moraes"
+      ],
+      "example": {
+        "song": "The Girl From Ipanema",
+        "artist": "Stan Getz & Astrud Gilberto",
+        "youtube": "https://www.youtube.com/results?search_query=Stan+Getz+%26+Astrud+Gilberto+The+Girl+From+Ipanema",
+        "youtube_id": "s61-e29Vr6Q"
+      },
+      "structures": [
+        {
+          "id": "aaba",
+          "name": "AABA",
+          "blurb": "32-bar Tin Pan Alley standard. Two A sections, contrasting bridge (B), final A.",
+          "sections": [
+            {
+              "label": "A1",
+              "bars": 8
+            },
+            {
+              "label": "A2",
+              "bars": 8
+            },
+            {
+              "label": "B",
+              "bars": 8
+            },
+            {
+              "label": "A3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "bossa",
+              "name": "Bossa Standard",
+              "roman": "IM7-II7-ii7-V7",
+              "example_in_c": "Cmaj7-D7-Dm7-G7",
+              "chords": [
+                [
+                  "Imaj7",
+                  "II7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "II7",
+                  "ii7",
+                  "V7"
+                ],
+                [
+                  "Imaj7",
+                  "II7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "II7",
+                  "ii7",
+                  "V7"
+                ],
+                [
+                  "IVmaj7",
+                  "♭VII7",
+                  "iii7",
+                  "VI7",
+                  "IVmaj7",
+                  "♭VII7",
+                  "iii7",
+                  "VI7"
+                ],
+                [
+                  "Imaj7",
+                  "II7",
+                  "ii7",
+                  "V7",
+                  "Imaj7",
+                  "II7",
+                  "ii7",
+                  "V7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "jazz-blues",
+      "name": "Jazz Blues",
+      "genre": "Jazz",
+      "blurb": "12-bar blues with jazz substitutions. ii-V cycles and tritone subs.",
+      "artists": [
+        "Charlie Parker",
+        "Wes Montgomery",
+        "Joe Pass",
+        "Kenny Burrell",
+        "Dexter Gordon",
+        "Sonny Stitt"
+      ],
+      "example": {
+        "song": "Billie's Bounce",
+        "artist": "Charlie Parker",
+        "youtube": "https://www.youtube.com/results?search_query=Charlie+Parker+Billie%27s+Bounce",
+        "youtube_id": "ZsH8tFtRoxE"
+      },
+      "structures": [
+        {
+          "id": "12bar",
+          "name": "12-BAR BLUES",
+          "blurb": "12 bars, classic I–IV–V blues form. Often an AAB lyric pattern.",
+          "sections": [
+            {
+              "label": "BLUES",
+              "bars": 12
+            }
+          ],
+          "progressions": [
+            {
+              "id": "jazz-blues",
+              "name": "Bird Blues",
+              "roman": "I7-IV7-ii-V (subs)",
+              "example_in_c": "F7-B♭7-Gm7-C7",
+              "chords": [
+                [
+                  "I7",
+                  "IV7",
+                  "I7",
+                  "I7",
+                  "IV7",
+                  "♯ivº",
+                  "I7",
+                  "VI7",
+                  "ii7",
+                  "V7",
+                  "I7",
+                  "VI7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "folk",
+      "name": "Folk",
+      "genre": "Folk",
+      "blurb": "Acoustic singer-songwriter tradition. Storytelling lyrics, simple harmony.",
+      "artists": [
+        "Bob Dylan",
+        "Joni Mitchell",
+        "Simon & Garfunkel",
+        "Woody Guthrie",
+        "Joan Baez",
+        "Pete Seeger"
+      ],
+      "example": {
+        "song": "Blowin' in the Wind",
+        "artist": "Bob Dylan",
+        "youtube": "https://www.youtube.com/results?search_query=Bob+Dylan+Blowin%27+in+the+Wind",
+        "youtube_id": "MMFj8uDubsE"
+      },
+      "structures": [
+        {
+          "id": "strophic",
+          "name": "STROPHIC",
+          "blurb": "Same chord pattern repeating with different lyrics. Folk and storytelling.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "three-chord",
+              "name": "Three-Chord",
+              "roman": "I-IV-V",
+              "example_in_c": "G-C-D",
+              "chords": [
+                [
+                  "I",
+                  "I",
+                  "IV",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "I"
+                ]
+              ]
+            },
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "country",
+      "name": "Country",
+      "genre": "Country",
+      "blurb": "Honky-tonk and Nashville. I-IV-V harmonic core, twangy melody.",
+      "artists": [
+        "Hank Williams",
+        "Johnny Cash",
+        "Willie Nelson",
+        "Dolly Parton",
+        "George Jones",
+        "Patsy Cline"
+      ],
+      "example": {
+        "song": "Folsom Prison Blues",
+        "artist": "Johnny Cash",
+        "youtube": "https://www.youtube.com/results?search_query=Johnny+Cash+Folsom+Prison+Blues",
+        "youtube_id": "AeZRYhLDLeU"
+      },
+      "structures": [
+        {
+          "id": "vcbc",
+          "name": "V-C-B-C",
+          "blurb": "Verse – Chorus – Verse – Chorus – Bridge – Chorus. Classic pop/rock form.",
+          "sections": [
+            {
+              "label": "V1",
+              "bars": 8
+            },
+            {
+              "label": "C1",
+              "bars": 8
+            },
+            {
+              "label": "V2",
+              "bars": 8
+            },
+            {
+              "label": "C2",
+              "bars": 8
+            },
+            {
+              "label": "BR",
+              "bars": 8
+            },
+            {
+              "label": "C3",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "three-chord",
+              "name": "Three-Chord",
+              "roman": "I-IV-V",
+              "example_in_c": "G-C-D",
+              "chords": [
+                [
+                  "I",
+                  "I",
+                  "IV",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I"
+                ],
+                [
+                  "I",
+                  "I",
+                  "IV",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I"
+                ],
+                [
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I"
+                ]
+              ]
+            },
+            {
+              "id": "honky-tonk",
+              "name": "Honky-Tonk",
+              "roman": "I-IV-I-V7",
+              "example_in_c": "G-C-G-D7",
+              "chords": [
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V7",
+                  "I",
+                  "IV",
+                  "I",
+                  "V7"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V7",
+                  "I",
+                  "IV",
+                  "I",
+                  "V7"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V7",
+                  "I",
+                  "IV",
+                  "I",
+                  "V7"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V7",
+                  "I",
+                  "IV",
+                  "I",
+                  "V7"
+                ],
+                [
+                  "IV",
+                  "IV",
+                  "I",
+                  "V7",
+                  "IV",
+                  "IV",
+                  "I",
+                  "V7"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V7",
+                  "I",
+                  "IV",
+                  "I",
+                  "V7"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bluegrass",
+      "name": "Bluegrass",
+      "genre": "Country",
+      "blurb": "Acoustic Appalachian dance music. Fast, flat-picked, instrumental breaks.",
+      "artists": [
+        "Bill Monroe",
+        "Earl Scruggs",
+        "Doc Watson",
+        "Alison Krauss",
+        "Ricky Skaggs",
+        "Punch Brothers"
+      ],
+      "example": {
+        "song": "Blue Moon of Kentucky",
+        "artist": "Bill Monroe",
+        "youtube": "https://www.youtube.com/results?search_query=Bill+Monroe+Blue+Moon+of+Kentucky",
+        "youtube_id": "xtpiqdN2lJk"
+      },
+      "structures": [
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "three-chord",
+              "name": "Three-Chord",
+              "roman": "I-IV-V",
+              "example_in_c": "G-C-D",
+              "chords": [
+                [
+                  "I",
+                  "IV",
+                  "I",
+                  "V",
+                  "I",
+                  "IV",
+                  "I",
+                  "V"
+                ],
+                [
+                  "I",
+                  "IV",
+                  "V",
+                  "I",
+                  "I",
+                  "IV",
+                  "V",
+                  "I"
+                ]
+              ]
+            },
+            {
+              "id": "vi-iv",
+              "name": "Minor Tinge",
+              "roman": "I-vi-IV-V",
+              "example_in_c": "G-Em-C-D",
+              "chords": [
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ],
+                [
+                  "I",
+                  "vi",
+                  "IV",
+                  "V",
+                  "I",
+                  "vi",
+                  "IV",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reggae",
+      "name": "Reggae",
+      "genre": "Reggae",
+      "blurb": "Jamaican groove with off-beat skank. Roots reggae and rocksteady.",
+      "artists": [
+        "Bob Marley",
+        "Toots & the Maytals",
+        "Burning Spear",
+        "Peter Tosh",
+        "Jimmy Cliff",
+        "Lee \"Scratch\" Perry"
+      ],
+      "example": {
+        "song": "No Woman No Cry",
+        "artist": "Bob Marley",
+        "youtube": "https://www.youtube.com/results?search_query=Bob+Marley+No+Woman+No+Cry",
+        "youtube_id": "IT8XvzIfi4U"
+      },
+      "structures": [
+        {
+          "id": "vc",
+          "name": "V-C",
+          "blurb": "Verse and Chorus, looped. The simplest pop form.",
+          "sections": [
+            {
+              "label": "V",
+              "bars": 8
+            },
+            {
+              "label": "C",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "one-drop",
+              "name": "One-Drop",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ],
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            },
+            {
+              "id": "minor-roots",
+              "name": "Minor Roots",
+              "roman": "i-bVII-bVI-bVII",
+              "example_in_c": "Am-G-F-G",
+              "chords": [
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "♭VII",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "♭VII"
+                ],
+                [
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "♭VII",
+                  "i",
+                  "♭VII",
+                  "♭VI",
+                  "♭VII"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "salsa",
+      "name": "Salsa",
+      "genre": "Latin",
+      "blurb": "Afro-Cuban dance music in clave. Montuno vamps, son tradition.",
+      "artists": [
+        "Celia Cruz",
+        "Tito Puente",
+        "Hector Lavoe",
+        "Rubén Blades",
+        "Eddie Palmieri",
+        "Marc Anthony"
+      ],
+      "example": {
+        "song": "Vivir Mi Vida",
+        "artist": "Marc Anthony",
+        "youtube": "https://www.youtube.com/results?search_query=Marc+Anthony+Vivir+Mi+Vida",
+        "youtube_id": "YXnjy5YlDwk"
+      },
+      "structures": [
+        {
+          "id": "loop8",
+          "name": "8-BAR LOOP",
+          "blurb": "Eight-bar loop. Common in funk, disco, and dance grooves.",
+          "sections": [
+            {
+              "label": "LOOP",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "montuno",
+              "name": "Montuno",
+              "roman": "i-IV-V-i",
+              "example_in_c": "Am-D-E-Am",
+              "chords": [
+                [
+                  "i",
+                  "i",
+                  "IV",
+                  "IV",
+                  "V",
+                  "V",
+                  "i",
+                  "i"
+                ]
+              ]
+            },
+            {
+              "id": "iv-V-i",
+              "name": "Minor Latin",
+              "roman": "iv-V-i",
+              "example_in_c": "Dm-E-Am",
+              "chords": [
+                [
+                  "iv",
+                  "V",
+                  "i",
+                  "V",
+                  "iv",
+                  "V",
+                  "i",
+                  "V"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disco",
+      "name": "Disco",
+      "genre": "Dance",
+      "blurb": "70s dance-floor pop. Four-on-the-floor kick, lush strings, syncopated bass.",
+      "artists": [
+        "Donna Summer",
+        "Bee Gees",
+        "Chic",
+        "Earth, Wind & Fire",
+        "KC and the Sunshine Band",
+        "Sister Sledge"
+      ],
+      "example": {
+        "song": "Stayin' Alive",
+        "artist": "Bee Gees",
+        "youtube": "https://www.youtube.com/results?search_query=Bee+Gees+Stayin%27+Alive",
+        "youtube_id": "I_izvAbhExY"
+      },
+      "structures": [
+        {
+          "id": "loop8",
+          "name": "8-BAR LOOP",
+          "blurb": "Eight-bar loop. Common in funk, disco, and dance grooves.",
+          "sections": [
+            {
+              "label": "LOOP",
+              "bars": 8
+            }
+          ],
+          "progressions": [
+            {
+              "id": "disco",
+              "name": "Disco Vamp",
+              "roman": "ii7-V7",
+              "example_in_c": "Dm7-G7",
+              "chords": [
+                [
+                  "ii7",
+                  "V7",
+                  "ii7",
+                  "V7",
+                  "ii7",
+                  "V7",
+                  "ii7",
+                  "V7"
+                ]
+              ]
+            },
+            {
+              "id": "axis",
+              "name": "Axis",
+              "roman": "I-V-vi-IV",
+              "example_in_c": "C-G-Am-F",
+              "chords": [
+                [
+                  "I",
+                  "V",
+                  "vi",
+                  "IV",
+                  "I",
+                  "V",
+                  "vi",
+                  "IV"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hip-hop",
+      "name": "Hip-Hop (Boom Bap)",
+      "genre": "Hip-Hop",
+      "blurb": "Sample-based 90s hip-hop with hard drum breaks and jazz/soul loops.",
+      "artists": [
+        "A Tribe Called Quest",
+        "Wu-Tang Clan",
+        "Nas",
+        "J Dilla",
+        "Pete Rock",
+        "Gang Starr"
+      ],
+      "example": {
+        "song": "Can I Kick It",
+        "artist": "A Tribe Called Quest",
+        "youtube": "https://www.youtube.com/results?search_query=A+Tribe+Called+Quest+Can+I+Kick+It",
+        "youtube_id": "O3pyCGnZzYA"
+      },
+      "structures": [
+        {
+          "id": "loop4",
+          "name": "4-BAR LOOP",
+          "blurb": "Four-bar loop. Common in hip-hop, electronic, and modal grooves.",
+          "sections": [
+            {
+              "label": "LOOP",
+              "bars": 4
+            }
+          ],
+          "progressions": [
+            {
+              "id": "minor-loop",
+              "name": "Minor Loop",
+              "roman": "i-iv-VII-III",
+              "example_in_c": "Am-Dm-G-C",
+              "chords": [
+                [
+                  "i",
+                  "iv",
+                  "♭VII",
+                  "♭III"
+                ]
+              ]
+            },
+            {
+              "id": "jazz-loop",
+              "name": "Jazz Sample",
+              "roman": "ii7-V7",
+              "example_in_c": "Dm7-G7",
+              "chords": [
+                [
+                  "ii7",
+                  "ii7",
+                  "V7",
+                  "V7"
+                ]
+              ]
+            },
+            {
+              "id": "minor-vamp",
+              "name": "Minor Vamp",
+              "roman": "i-VI-VII",
+              "example_in_c": "Am-F-G",
+              "chords": [
+                [
+                  "i",
+                  "♭VI",
+                  "♭VII",
+                  "♭VII"
+                ]
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
